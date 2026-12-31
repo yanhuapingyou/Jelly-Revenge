@@ -90,7 +90,7 @@ powers=['第一颗小冻','单推人','冷藏保鲜','变质反应','红温了',
 perks=['伤害与最大生命提高 10%','每次胜利恢复 8 点生命','护甲上限 +18，恢复加快','命中后持续腐蚀敌人','生命越低，射速越快','额外获得 25% 金币'],
 modes=['灰泽满模式','故事模式','普通模式','挑战者模式'],modeDesc=['每发 2000 伤害 · 每场一次保命','温和弹幕 · 适合初次游玩','高压弹幕 · 护甲慢回','预判追击 · 极低容错'],
 difficulty=[[.65,.46,.81],[.89,.73,.95],[1.46,1.55,1.22],[1.66,1.72,1.37]]
-const easyHit=2000
+const easyHit=2000,cakeRounds=20
 const baseLife=[100,100,80,60],baseArmor=[2000,30,16,8],regenDelay=[4,4,6,8],regenRate=[9,9,5,3]
 function startHP(d,c){return Math.round(baseLife[d]*(c===0?1.1:1))}
 function startArmor(d,c){return baseArmor[d]+(c===2?18:0)}
@@ -124,7 +124,7 @@ const talents=[
  ['复仇心','伤害 +18%'],['无情复读机','20% 概率再射一轮'],['逆天发言','暴击伤害 +60%'],['纯良粉丝','护甲上限 +18'],['取消关注','移动速度 +12%'],['同社前辈','震波冷却加速 +18%'],['发财树','额外获得 20% 金币'],['已读不回','闪避留下吸引敌人的残影'],['红温预警','半血以下射速 +35%'],['你好神','每场一次致命保护，恢复 20 生命'],['早上六点了','每 6 秒有 1 秒必定暴击'],['三位物理老师','飞弹多弹射一次，反弹伤害 +15%'],['檀木33','每 33 秒魅惑 6 秒，精英易伤 40%'],['没上过化学课','每场随机获得冰、毒或火属性'],['注水日','最大生命 +25，立刻补满增加值'],['心之壁','受伤后无敌延长 220 毫秒'],['照顾小动物','击杀有 6% 概率回复 3 生命'],['我还在等她','静止时射速 +45%'],['拉黑','闪避冷却加速 +22%'],['弹幕礼仪','暴击率 +12%'],['枪口上扬','弹速 +25%，飞弹变大'],['补时长','射速 +15%'],['满勤','每次过关回复 5 生命'],['预制菜','恢复 30 生命，最大生命 +10'],['黑听','每场前 10 秒伤害 +55%'],['冰镇一下','护甲每秒恢复 +5'],['不要带节奏','每次受击减少 2 点伤害'],['单推','收起副武器，主武伤害+150%，攻速+50%'],['床底的玩偶','召唤一只自动射击的小熊'],['过激单推','伤害 +38%，生命上限 -12'],['准时下播','对残血敌人增伤 50%'],['将登太行雪满山','命中有 25% 概率减速'],['学习委员','刷新商店价格减半'],['深夜电台','主动技能范围扩大 60%'],['节日快乐','每持有 50 金币增伤 5%，至多 40%'],['虚空总督','立即获得 128 金币'],['好好吃饭','休息恢复全部生命'],['再看一眼','闪避无敌延长 200 毫秒'],['回旋镖','击杀产生一次溅射伤害'],['心软的代价','每场初始护甲额外 +25']
 ]
 const eliteNames=['万楼之夜','猴爪的愿望','节日快乐，摇钱树们','她在种田，别打扰她','今天也要钓鱼','逆转直播间','生日快乐'],
-objectives=['攻击「发送」按钮，盖到第 10000 楼','独轮车每两秒复读五次，打倒猴爪','打碎四面树皮上的全部机关','击破三座稻草人祭坛','收集 75 枚鱼币，在右上售货机买可乐','击败红剑士与蓝步兵','躲过所有蛋糕，撑到她离开'],
+objectives=['攻击「发送」按钮，盖到第 10000 楼','向猴爪许愿，骑独轮车打倒它','打碎四面树皮上的全部机关','击破三座稻草人祭坛','收集 75 枚鱼币，在右上售货机买可乐','答题削弱棋子，击败红剑士与蓝步兵','躲过所有蛋糕，撑到她离开'],
 eggs=[
  ['自动贩卖机','不支持非现金交易方式。',12],['剩饭面条','万一还能吃呢。',15],['冰块与路由器','路由器就要冰镇的才好用！',14],['汉堡和帽子','一个小女孩被父母的一句话激怒产生的牺牲品',10],['碎纸','一封被撕碎的信件，上面有疑似想和好的文字',10],['《伊豆的舞女》','封面是《伊豆的舞女》里面居然是言情小说！',13],['黄色包装的食物','老奶奶在机场给孙子买的食物，结果不太好吃被扔掉了。',11]
 ]
@@ -267,7 +267,7 @@ function birthdayStage(){
  rect(x-35,99,70,75,'#190f26',7,'#d08362',3)
  for(let s of [27,21,15,9])rect(x-s,137-s,2*s,2*s,s===9?'#e56079':s===21?'#291a36':'#593453',7)
  }
- for(let j=0;j<Math.ceil((32-b.cakes)/4);j++)icon(8,367+j*56+(j>3?154:0),138,46)
+ for(let j=0;j<Math.ceil((cakeRounds-b.cakes)/(cakeRounds/8));j++)icon(8,367+j*56+(j>3?154:0),138,46)
  if(!b.won||b.time-b.wonAt<1.2)girl(3,640+(b.won?(b.time-b.wonAt)*650:0),193,119)
  rect(0,174,W,y-174,'#210f23')
  rect(0,174,W,6,'#ffca72');rect(0,180,W,4,'#ca6650')
@@ -289,7 +289,7 @@ function home(){
  btn('操作说明',143,yy+80,151,48,()=>go('help'),false,18)
  btn('游戏设置',308,yy+80,151,48,()=>go('settings'),false,18)
  btn('成就簿    '+trophyCount()+' / 20',143,yy+144,316,48,()=>showAlbum(true),false,18)
- txt('灰泽满同人游戏    /    PIXEL  3.0',36,690,15,'#b8d8d8','left',500)
+ txt('灰泽满同人游戏    /    PIXEL  3.1',36,690,15,'#b8d8d8','left',500)
 }
 function help(){
  art('arena');shade();panel(200,58,880,606);txt('下水道生存指南',640,119,33,gold)
@@ -311,6 +311,10 @@ function settings(){
 }
 function volume(d){vol=clamp(Math.round((vol+d)*10)/10,0,1);write('hz.volume',vol)}
 function full(){(document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()).catch(()=>toast('浏览器不允许全屏，请按 F11'))}
+function selectMode(i){
+ if(i!==0){diff=i;return}
+ dialog('灰泽满模式','此难度极低，即使是灰泽满本人，|通关这个难度也非常简单。|即使如此你也要选择吗？',[['就选这个',()=>{diff=0}],['再想想']])
+}
 function choose(){
  art('arena');shade(.72);dust(20)
  txt('谁来接过橘冻的小勺？',640,80,38,cream)
@@ -322,7 +326,7 @@ function choose(){
  txt(jellyNames[i],x+90,y+146,25,colors[i]);txt(powers[i],x+90,y+180,16,cream)
  }
  txt(perks[sel],640,417,23,cream)
- for(let i=0;i<4;i++)btn(modes[i],155+i*245,470,232,56,()=>diff=i,diff===i?mint:false,20)
+ for(let i=0;i<4;i++)btn(modes[i],155+i*245,470,232,56,()=>selectMode(i),diff===i?mint:false,20)
  txt(modeDesc[diff]+'    /    生命 '+startHP(diff,sel)+'     护甲 '+startArmor(diff,sel)+'     '+regenDelay[diff]+' 秒后回甲',640,564,19,dim)
  btn('返回',57,614,148,55,()=>go('home'))
  btn('拿起小勺    ›',485,606,310,66,()=>stored?dialog('开始新的旅程？','将覆盖本浏览器里的上一局进度。',[['开始',newRun],['取消']]):newRun(),true,25)
@@ -515,6 +519,12 @@ function encounter(){
 function interact(){
  if(scene!=='battle'||modal||tab)return
  let p=b.p
+ if(b.id===5&&b.trial){
+  let pad=padNearPlayer()
+  if(pad)ruleCase(pad.value)
+  else fx(p.x,p.y-49,'请靠近按钮',cream,.7)
+  return
+ }
  if(b.id===4&&!b.won&&dist(p,{x:1160,y:178})<90){
  if(b.fish>=75){b.fish-=75;win()}else toast('Joba 可乐还差 '+(75-b.fish)+' 枚鱼币');return
  }
@@ -534,11 +544,11 @@ function interact(){
 }
 
 function startBattle(){
- let r=run.room,id=r.kind==='boss'?7:r.id??-1,top=id===0?262:id===1?212:id===6?203:id===3?182:run.floor>=16||id===7?163:133
+ let r=run.room,id=r.kind==='boss'?7:r.id??-1,top=id===0?262:id===1?212:id===6?203:id===5?188:id===3?182:run.floor>=16||id===7?163:133
  let [hp,dmg,speed]=difficulty[run.diff]
  go('battle')
  b={id,top,hp:hp*(1+run.floor*.084),dmg,speed,p:{x:640,y:472,r:15,armor:run.shield+stat(39),inv:0,dash:0,cd:0,skill:0,angle:-1.57,heal:0,still:0,spare:rank('你好神')+(run.diff===0?1:0),dx:0,dy:-1},
- enemies:[],shots:[],bullets:[],warn:[],fx:[],drops:[],timers:[0,.1,.2],time:0,spawner:0,round:0,next:1,fish:0,cakes:0,curse:0,def:1,slow:0,combo:0,boost:rank('没上过化学课')?pick(['ice','toxic','blast']):'',waves:0,limit:run.floor<2?2:run.floor<6?3:run.floor<14?4:5,perfume:1.6,charm:0,bear:0,won:false}
+ enemies:[],shots:[],bullets:[],warn:[],fx:[],drops:[],timers:[0,.1,.2],time:0,spawner:0,round:0,next:1,fish:0,cakes:0,def:1,slow:0,combo:0,boost:rank('没上过化学课')?pick(['ice','toxic','blast']):'',waves:0,limit:run.floor<2?2:run.floor<6?3:run.floor<14?4:5,perfume:1.6,charm:0,bear:0,won:false}
  if(id<0){
  b.stage=threat(run.floor)
  b.hp*=b.stage.hp;b.dmg*=b.stage.dmg;b.speed*=b.stage.speed
@@ -549,10 +559,10 @@ function startBattle(){
  b.pressure=3.25;b.crossfire=0
  const boss=(x,y,k,h,rad)=>spawn(k,x,y,h*(1+Math.min(.75,run.floor*.039))*(run.cleared.length>=7?1.18:1),rad,true)
  if(id===0){let q=boss(780,365,'send',1,48);q.hp=q.max=10000}
- if(id===1)boss(640,260,15,3940,62)
+ if(id===1)openWishes(boss(640,260,15,3940,62))
  if(id===2)for(let [x,y] of b.locks)boss(x,y,'lock',355,31)
  if(id===3)for(let x of [230,640,1050])boss(x,x===640?top+37:355,13,685,44)
- if(id===5){boss(333,267,'red',1760,43);boss(947,267,'blue',1650,42)}
+ if(id===5){boss(333,267,'red',2112,43);boss(947,267,'blue',1980,42)}
  if(id===7)boss(640,255,'girl',4150*[1.2,1.45,1.6,1.8][run.diff],49)
  if(id===-1)wave()
  if(b.boost)toast('化学反应 · '+({ice:'冰冻',toxic:'腐蚀',blast:'爆破'})[b.boost])
@@ -588,7 +598,7 @@ function damage(a,n,secondary=false,direct=false){
  if(run.diff===0&&direct)n=easyHit
  else{
  if(a.boss&&b.charm>0)n*=1.4
- if(b.id===5&&a.boss)n*=b.trial?.3:b.stun>0?1.65:1
+ if(b.id===5&&a.boss)n*=b.trial ? .3 : b.verdict?.correct ? 1.5 : 1
  crit=!secondary&&(Math.random()<.10+stat(19)/100||rank('早上六点了')&&b.time%6<1)
  n=Math.max(1,Math.round(n*(crit?2+stat(2)/100:1)*(a.hp<a.max*.32&&rank('准时下播')?1.5:1)))
  }
@@ -607,7 +617,7 @@ function damage(a,n,secondary=false,direct=false){
 }
 function hurt(v){
  let p=b.p;if(p.inv>0||b.won)return
- let n=Math.max(1,Math.round(v*b.dmg)-stat(26)),absorbed=Math.min(n,p.armor*b.def)
+ let n=Math.max(1,Math.round(v*b.dmg*(b.verdict&&!b.verdict.correct?1.25:1))-stat(26)),absorbed=Math.min(n,p.armor*b.def)
  p.armor=Math.max(0,p.armor-absorbed/b.def);p.heal=regenDelay[run.diff];p.inv=[1.18,.92,.65,.52][run.diff]+stat(15)/1000
  changeHP(-Math.ceil(n-absorbed-.001));shake=6;flash=.17;sfx(185,.22,'sawtooth',48,.12)
  fx(p.x,p.y-35,'−'+n,absorbed===n?ice:red)
@@ -653,7 +663,7 @@ function power(){
 function shoot(p,ang,w,i){
  let [name,n,cd,count,spread,k]=guns[w.id],v=(w.id===10?390:650)*(1+stat(20)/100),r=(w.id===10?18:k==='blast'?10:6)+stat(20,1)
  let monkey=b.id===1&&i!==3
- if(monkey){k='text';count=5;spread=.048;cd=2;n=34+run.floor*1.44}
+ if(monkey){k='text';count=b.extraPosts?8:5;spread=b.extraPosts?.032:.048;cd=b.extraPosts?2.6:2;n=34+run.floor*1.44}
  let rate=1+stat(21)/100+(p.still>.2?stat(17)/100:0)+(run.hp<run.max*.5?stat(8)/100:0)+(run.color===4?.85*(1-run.hp/run.max):0)
  let val=n*power()*(1+.55*(w.lv-1))*(i?.74:1)*(monkey&&!soloActive()?1+(run.weapons.length-1)*.34:1)
  if(soloActive()&&!i){val*=2.5;rate*=1.5}
@@ -669,14 +679,14 @@ function shoot(p,ang,w,i){
  b.shots.push({x:p.x,y:p.y,vx:v*Math.cos(a),vy:v*Math.sin(a),v,k,r,word,d:val,life:2,age:0,wait:monkey?j*.084:0,bounce:(k==='bounce'?3:0)+rank('三位物理老师'),hits:new Set(),id:w.id})
  }
  if(!i)sfx(420+10*w.id,.07,'triangle',138,.068)
- return monkey?2:cd/rate
+ return monkey?cd:cd/rate
 }
 function weapons(dt){
  let p=b.p,a=nearest(p)
  run.weapons.forEach((w,i)=>{
  b.timers[i]-=dt;if((!a&&!(hold&&!i&&b.id!==1))||(b.id===1||soloActive())&&i)return
  let q=hold&&!i?{x:mx,y:my}:a,ang=angle(p,q)
- if(q===a&&(a.k==='girl'||a.k===15)&&!(b.root>0)){
+ if(q===a&&(a.k==='girl'||a.k===15)){
  let lead=Math.min(.6,dist(p,q)/650),f=b.time+lead
  ang=angle(p,{x:640+Math.sin(f*.85)*335,y:b.top+104+Math.sin(f*1.65)*74})
  }
@@ -714,8 +724,15 @@ function weapons(dt){
  }}
  b.shots=b.shots.filter(a=>a.life>0)
 }
-function shot(src,ang,v=205,n=10,label=''){
- b.bullets.push({x:src.x,y:src.y,vx:v*Math.cos(ang)*b.speed,vy:v*Math.sin(ang)*b.speed,label,n,r:label?12:8,life:8})
+function shot(src,ang,v=205,n=10,label='',motion){
+ // 每发独立继承回旋/折返轨迹。书页错开起点，留出原来的安全通道。
+ function fire(a,offset=0){
+  let speed=v*b.speed*(b.doubleBarrage?.7:1)
+  b.bullets.push({x:src.x+offset,y:src.y,vx:speed*Math.cos(a),vy:speed*Math.sin(a),label,n,r:label?12:8,life:8,...motion})
+ }
+ if(!b.doubleBarrage)fire(ang)
+ else if(label==='page'){fire(ang);fire(ang,Math.cos(ang)*32)}
+ else{fire(ang-.0475);fire(ang+.0475)}
 }
 function radial(src,count,v,n,label=''){for(let i=0;i<count;i++)shot(src,i*TAU/count+b.time*.65,v,n,label)}
 function aim(src,count=1,speed=230,n=11,label=''){
@@ -724,23 +741,15 @@ function aim(src,count=1,speed=230,n=11,label=''){
 function mark(x,y,r,kind='!',time=1){b.warn.push({x,y,r,kind,time,max:time})}
 function patterns(dt){
  let {p,id,time}=b,z=b.enemies.find(a=>a.boss),src={x:640,y:b.top-8}
- b.next-=dt*[1,1,1.11,1.25][run.diff];b.spawner-=dt*[1,1,1.12,1.28][run.diff]
+ b.next-=dt*courtRate()*[1,1,1.11,1.25][run.diff];b.spawner-=dt*[1,1,1.12,1.28][run.diff]
  if(run.diff===3)crossfire(dt)
  if(id===-1){if(b.waves<b.limit&&(!b.enemies.length||b.spawner<=0&&b.enemies.length<=10))wave();return}
  if(id===4&&b.spawner<=0&&b.enemies.length<12){
  for(let j=0;j<3;j++)edge(int(8,11));b.spawner=3.45
  }
 
- if(id===1&&z&&b.curse<5&&time>3+b.curse*8){
- let k=(b.firstCurse??=int(0,3));k=(k+b.curse++)%4
- if(k===0){z.max*=1.8;z.hp*=1.13;toast('「少点血！」上限 +80%，剩余生命反而 +13%',3)}
- if(k===1){b.def=2;b.noHeal=true;toast('「护甲再硬点！」抵挡翻倍，但本场无法恢复',3)}
- if(k===2){b.skate=true;toast('「跑快一点！」独轮车加速，刹不住了',3)}
- if(k===3){b.root=5;toast('「别动！」猴爪停下，弹幕加倍',3)}
- }
- if(b.root>0)b.root-=dt
  if(id===1)tickPaw(dt,z)
- if(b.next>0||b.stun>0)return
+ if(b.next>0)return
  let j=b.round++,target=b.decoy||p
  if(id===0){
  b.saying=['真的很抱歉……','我就睡了一小会儿。','怎么六点了？','大家不要生气了。'][j%4];
@@ -757,7 +766,7 @@ function patterns(dt){
  b.next=live.length>6?1.97:1.62
  }else if(id===3){for(let a of b.enemies)if(a.boss&&a.mute<=0)aim(a,3,193,10);b.next=2.1}
  else if(id===6){
- if(b.cakes>=32)return
+ if(b.cakes>=cakeRounds)return
  b.cakes++;mark(target.x,target.y,b.cakes%5===0?104:60,'糕',run.diff===3?.93:1.22);if(j%2===0)mark(rnd(123,1120),rnd(240,584),54,'糕',run.diff===3?.93:1.22)
  if(j%3===1)aim(src,6,207,10,'糖');b.next=run.diff>=2?1.83:1.63
  }else if(id===5){
@@ -780,18 +789,19 @@ function patterns(dt){
  b.next=angry?1.09:1.46
  }
 }
+function courtRate(){return b.verdict?(b.verdict.correct?.6:1.55):1}
 function ai(dt){
  let target=b.decoy||b.p
  for(let a of b.enemies){
  if(a.hp<=0)continue
  let oldX=a.x,oldY=a.y,k=a.k,still=['send','lock',13].includes(k)
- for(let prop of ['cd','hurt','slow','mute','poison','dash','love'])a[prop]=Math.max(0,(a[prop]||0)-dt)
- if(run.diff>=2)a.cd=Math.max(0,a.cd-dt*(run.diff===3?.34:.14))
+ a.cd=Math.max(0,a.cd-dt*courtRate()*(run.diff===3?1.34:run.diff===2?1.14:1))
+ for(let prop of ['hurt','slow','mute','poison','dash','love'])a[prop]=Math.max(0,(a[prop]||0)-dt)
  if(a.poison&&Math.floor(b.time*3)!==Math.floor((b.time-dt)*3))damage(a,3*power(),true)
- if(still||b.stun>0)continue
+ if(still)continue
  let e=a.love?b.enemies.find(q=>q!==a&&q.hp>0)||target:target
  let d=dist(a,e),ang=routeAngle(a,e,dt),angry=b.id===5&&b.enemies.filter(q=>q.hp>0).length===1
- let speed=a.speed*b.speed*(a.slow?.43:1)*(angry?1.5:1)
+ let speed=a.speed*b.speed*courtRate()*(a.slow?.43:1)*(angry?1.5:1)
  if([3,6,7,10,'blue'].includes(k)&&d<310&&!blocked(a,e,10))speed*=d<220?-.55:0
  if(k===1||k===11)ang+=.85*Math.sin(4*b.time+a.phase)
  if(b.id===4&&k===10)ang+=.63*Math.sin(6*b.time+a.phase)
@@ -809,7 +819,7 @@ function ai(dt){
  if(a.charge>0){a.charge-=dt;if(a.charge<=0)a.dash=k==='red'?.48:.28}
  else if(a.dash){a.x+=a.ax*dt*610;a.y+=a.ay*dt*610}
  else if(k===15||k==='girl'){
- if(!(b.root>0)){a.x=640+Math.sin(b.time*.85)*335;a.y=b.top+104+Math.sin(b.time*1.65)*74}
+ a.x=640+Math.sin(b.time*.85)*335;a.y=b.top+104+Math.sin(b.time*1.65)*74
  }else{
  a.x+=Math.cos(ang)*dt*speed;a.y+=Math.sin(ang)*dt*speed
  for(let q of b.enemies)if(q!==a&&q.hp>0&&dist(a,q)<(a.r+q.r)*.82){let r=angle(q,a);a.x+=Math.cos(r)*dt*66;a.y+=Math.sin(r)*dt*66}
@@ -869,6 +879,7 @@ function win(){
 }
 function leaveFight(){if(!b.won)return;save();go('reward')}
 function tickBattle(dt){
+ if(b.wishing)return
  b.time+=dt;run.time+=dt
  for(let a of b.blocks)a.hit-=dt
  for(let a of b.debris){a.x+=a.vx*dt;a.y+=a.vy*dt;a.vy+=dt*606;a.life-=dt}b.debris=b.debris.filter(a=>a.life>0)
@@ -880,7 +891,7 @@ function tickBattle(dt){
  if(scene!=='battle')return
  b.enemies=b.enemies.filter(q=>q.hp>0)
  let {id,time}=b
- if(id===-1&&b.waves>=b.limit&&!b.enemies.length||id===6&&b.cakes>=32&&!b.warn.length||[0,1,2,3,5,7].includes(id)&&!b.enemies.some(q=>q.boss))win()
+ if(id===-1&&b.waves>=b.limit&&!b.enemies.length||id===6&&b.cakes>=cakeRounds&&!b.warn.length||[0,1,2,3,5,7].includes(id)&&!b.enemies.some(q=>q.boss))win()
 }
 
 function backdrop(){
@@ -935,6 +946,7 @@ function enemy(a){
  if(k==='lock'){
  icon('x5',x,y,79);housePet(16,x+15,y-19,13,t)
  }else if(k==='red'||k==='blue'){
+ if(b.verdict){let col=b.verdict.correct?ice:red;glow(x,y,85,col+'80');dot(x,y,r+8+Math.sin(t*7)*3,null,col,3)}
  at(x,y+hop*2,()=>icon(k==='red'?'x0':'x1',0,0,105),a.dash?.18:0,k==='red'&&x<b.p.x?-1:1,1)
  housePet(k==='red'?17:2,x+(k==='red'?24:-22),y+12,15,t)
  }else if(k==='girl'){bossMagic(a);girl(b.angry?3:4,x,y+74+hop*3,163)}
@@ -985,10 +997,9 @@ function hud(){
  let sub=id===-1?('第 '+b.waves+' / '+b.limit+' 波    ·    剩余 '+b.enemies.length+' 只'):id===7?'躲开她的攻击':objectives[id]
  if(id===2)sub='四面树壁   /   已击碎 '+(b.locks.length-b.enemies.length)+' / '+b.locks.length+' 个机关'
  if(id===3)sub=(b.night?'夜晚 · 当心田里的东西':'日落前踩掉幼苗  '+Math.ceil(7-b.time%13)+' 秒')+'   /   摧毁三座稻草人祭坛'
- if(id===5&&b.trial)sub='交叉询问   /   棋子减伤 70%'
- if(id===5&&b.stun>0)sub='异议成立！  易伤 65%    '+b.stun.toFixed(1)+' 秒'
+ if(id===5)sub=b.trial?'限时判断   /   答对削弱棋子，答错或超时使其狂暴':b.verdict?(b.verdict.correct?'异议成立   ·   棋子虚弱':'异议驳回   ·   棋子狂暴')+'    /    下一题 '+Math.ceil(b.verdict.left)+' 秒':sub
  if(id===4)sub='鱼币 '+b.fish+' / 75   ·   右上售货机按 '+kb('use')+' 购买 Joba'
- if(id===6)sub='剩余 '+(32-b.cakes)+' 轮蛋糕   ·   撑到她离开'
+ if(id===6)sub='剩余 '+(cakeRounds-b.cakes)+' 轮蛋糕   ·   撑到她离开'
  if(id===1&&boss)sub='独轮车自动复读    /    猴爪 '+Math.ceil(boss.hp)+' / '+Math.ceil(boss.max)
  txt(b.won?'已结束':sub,617,54,16,mint,'center',600,463)
  if(soloActive()){stamp('heart',365,26,2);txt('单推',365,51,14,gold)}
@@ -1470,7 +1481,8 @@ function movieSprites(){
 
 function setupSpecial(){
  b.locks=[[273,b.top+13],[640,b.top+13],[1007,b.top+13],[95,309],[1185,309],[95,500],[1185,500],[273,615],[640,615],[1007,615]]
- b.day=-1;b.crops=[];b.fishing={x:582,y:395,cd:0};b.hearing=1.3;b.stun=0
+ b.day=-1;b.crops=[];b.fishing={x:582,y:395,cd:0}
+ if(b.id===5){b.hearing=.5;b.caseNumber=0}
 }
 function cratesNear(p,r,n){
  for(let o of b.blocks)if(o.type==='crate'&&dist(p,{x:o.x+27,y:o.y+27})<r+25)smashCrate(o,n)
@@ -1519,40 +1531,14 @@ function reel(){
  f.cd=4;[f.x,f.y]=pick([[218,434],[725,298],[823,534],[547,429]])
  return true
 }
-const records=[
- ['直播回放 · 06:00 起床','她六点才醒。','她整晚没睡。'],
- ['库存清单 · 冰箱 × 1','屋里有一台冰箱。','屋里连冰箱都没有。'],
- ['现场照片 · 橘色小冻','第一颗是橘冻。','第一颗明明是蓝冻。'],
- ['收据 · Joba 可乐 75 枚','可乐收了七十五枚。','可乐是免费的。'],
- ['留言板 · 第 10000 楼','评论正好一万楼。','一条留言都没有。']
-]
-function objectTo(n){
- if(b.id!==5||!b.trial||b.won)return
- let yes=b.trial.liar===n
- b.trial=null;b.hearing=7
- if(yes){
- b.stun=3.4;b.bullets=[];b.warn=[];sfx(134,.2,'square',710)
- toast('异议成立！  破防 3.4 秒',1.5)
- for(let a of b.enemies){a.charge=a.dash=0;damage(a,.08*a.max,true);ring(a.x,a.y,87,ice)}
- }else{
- toast('驳回！',1.1);for(let a of b.enemies)radial(a,15,196,11,'!')
- }
-}
 function specialStep(dt){
  perfume(dt)
  if(b.id===3)farmCycle()
  if(b.id===4)b.fishing.cd-=dt
- if(b.id===5){
- b.stun=Math.max(0,b.stun-dt)
- if(b.trial){if((b.trial.left-=dt)<=0)objectTo(-1)}
- else if((b.hearing-=dt)<=0){
- let liar=int(1,2),[record,truth,lie]=records[(b.caseNo??=int(0,4))%5];b.caseNo++
- b.trial={record,liar,left:6,red:liar===1?lie:truth,blue:liar===2?lie:truth}
- sfx(160,.12,'square',90)
- }
- }
+ if(b.id===5)courtStep(dt)
 }
 function specialGround(){
+ if(b.trial&&!b.won)courtPads()
  if(b.won)return
  if(b.id===3)for(let a of b.crops){
  let {x,y}=a
@@ -1602,18 +1588,12 @@ function specialOverlay(){
  rect(12,87,208,33,'#32132cec',6,love?'#fd7ab5':'#674861');stamp('heart',32,104,2)
  txt('檀木33  '+(love?'魅惑 '+b.charm.toFixed(1):'冷却 '+Math.ceil(b.perfume))+' 秒',128,104,15,love?'#ff97cc':cream)
  }
- if(b.trial){
- let h=b.trial
- rect(247,84,786,74,'#170f22ee',5,gold,2)
- txt(h.record+'    /    按 '+kb('red')+' 或 '+kb('blue')+' 指出矛盾    '+Math.ceil(h.left)+' 秒',640,104,18,cream)
- txt(kb('red')+'  红方  '+h.red,448,136,17,red);txt(kb('blue')+'  蓝方  '+h.blue,832,136,17,ice)
- bar(248,154,784,4,h.left/6,gold)
- }
+ if(b.id===5)courtOverlay()
 }
 
 // 挑战者专属。攻击锁定预判位置后不再跟踪，留时间改向或闪避。
 function crossfire(dt){
- if(b.stun>0||b.id===6&&b.cakes>=32||b.id<0&&run.floor<2)return
+ if(b.id===6&&b.cakes>=cakeRounds||b.id<0&&run.floor<2)return
  if((b.pressure-=dt)>0)return
  let p=b.decoy||b.p,j=b.crossfire++,lead=.66
  let x=clamp(p.x+(p.vx||0)*lead,b.left+40,b.right-40),y=clamp(p.y+(p.vy||0)*lead,b.top+24,b.bottom-35)
@@ -1629,6 +1609,150 @@ function crossfire(dt){
  mark(x,y,62,j%2?'爆':'!',1.04)
  if(b.id===0||b.id===7)mark(p.x,p.y,59,b.id===0?'枕':'刀',.84)
  }
+}
+
+// 猴爪在确认前只展示愿望。保存愿望编号，重进房间时从基础数值重新计算。
+const pawWishes=[
+ ['我许愿猴爪的血条能少一点','猴爪生命占比降低','血条只剩约 63%，但生命上限 +80%，当前生命 +13%。',z=>{z.max*=1.8;z.hp*=1.13}],
+ ['我许愿护甲能再硬一点','每点护甲抵挡双倍伤害','护甲能抵挡双倍伤害，但本场不再自动恢复。',()=>{b.def=2;b.noHeal=true}],
+ ['我许愿独轮车能跑快一点','移动速度 +55%','独轮车提速 55%，但松开方向键也会滑出去。',()=>{b.skate=true}],
+ ['我许愿弹幕可以慢一点','敌方弹幕速度 −30%','敌方弹幕飞慢了 30%，数量却翻了一倍。',()=>{b.doubleBarrage=true}],
+ ['我许愿一次能发更多弹幕','每轮复读 8 条','每轮从 5 条变成 8 条，间隔也从 2 秒变成 2.6 秒。',()=>{b.extraPosts=true}]
+]
+function openWishes(z){
+ let ids=run.room.wishes
+ keys={};hold=false
+ if(Array.isArray(ids)&&ids.length>=3&&new Set(ids).size===ids.length&&ids.every(i=>Number.isInteger(i)&&pawWishes[i])){
+  for(let i of ids)pawWishes[i][3](z)
+  b.wishing='receipt'
+ }else{b.wishing='pick';b.chosen=new Set()}
+}
+function confirmWishes(){
+ if(b.wishing!=='pick'||b.chosen.size<3)return
+ run.room.wishes=[...b.chosen].sort()
+ openWishes(b.enemies.find(a=>a.k===15));save()
+ sfx(540,.5,'triangle',97)
+}
+function wishPanel(){
+ buttons=[];tip='';shade(.69)
+ let pickMode=b.wishing==='pick',ids=pickMode?pawWishes.map((_,i)=>i):run.room.wishes
+ let count=pickMode?b.chosen.size:ids.length,h=249+ids.length*73,y=Math.round((720-h)/2)
+ panel(240,y,800,h,'#102635',gold)
+ rect(249,y+9,782,h-18,null,6,'#365569',1)
+ icon('f15',320,y+66,80)
+ txt(pickMode?'猴爪的愿望':'如你所愿。',386,y+48,31,gold,'left')
+ txt(pickMode?'请选择三项以上的“增益”，再次点击可取消。':'猴爪攥紧了。以下效果将在本场战斗中生效。',386,y+89,18,cream,'left')
+ for(let j=0;j<5;j++)rect(869+j*24,y+50,16,24,j<count?gold:'#304655',4,j<count?cream:'#507486',2)
+ txt('已选 '+count+' / 5',925,y+92,16,count>=3?mint:dim)
+ ids.forEach((i,j)=>{
+  let yy=y+125+j*73,[title,gain,cost]=pawWishes[i],on=!pickMode||b.chosen.has(i)
+  let over=pickMode&&area(278,yy,724,62,()=>{if(on)b.chosen.delete(i);else b.chosen.add(i)})
+  rect(278,yy,724,62,on?'#154342':over?'#234357':'#142f40',6,on?mint:over?cream:'#365569',2)
+  if(pickMode){
+   rect(300,yy+18,26,26,on?mint:'#0b1b2c',4,on?mint:dim)
+   if(on){line(306,yy+31,311,yy+36,ink,4);line(311,yy+36,320,yy+25,ink,4)}
+   txt(title,347,yy+31,21,on?white:cream,'left',700,378)
+   txt(gain,975,yy+31,17,on?mint:dim,'right',600,248)
+  }else{
+   txt('0'+(i+1),318,yy+31,19,gold)
+   txt(cost,357,yy+31,19,cream,'left',600,625)
+  }
+ })
+ btn(pickMode?(count>=3?'确认许愿  ·  '+count+' 项':'确认许愿  ·  还差 '+(3-count)+' 项'):'骑上独轮车    ›',498,y+h-89,284,56,pickMode?(count>=3?confirmWishes:null):()=>{b.wishing=null;keys={};hold=false},true)
+}
+
+// 直播与养冻梗。每条附判定依据，答错或超时也能看到原梗。
+const courtCases=[
+ ['灰泽满养的第一颗果冻是绿冻。',false,'第一颗是橘冻。'],
+ ['灰泽满用刀戳了第一颗橘冻。',true,'橘冻挨的是刀。'],
+ ['橘冻的碎块最后被倒进了垃圾桶。',false,'碎块被冲进了下水道。'],
+ ['在养冻小游戏里，生产果冻的是冰箱。',true,'新果冻从冰箱里来。'],
+ ['灰泽满的粉丝形象是绿色的果冻。',true,'粉丝的形象是绿冻。'],
+ ['说好晚上开播的那次，灰泽满一觉睡到了早上六点。',true,'她醒来时已经是早上六点。'],
+ ['等开播的粉丝在评论区盖到了十万楼。',false,'那次盖的是万楼。'],
+ ['迟到道歉回的讲台上写着「下次一定」。',false,'讲台上写着「对不起」。'],
+ ['迟到道歉回，讲台上有两支麦克风。',true,'一左一右，各有一支麦克风。'],
+ ['520 那天，灰泽满祝她的「摇钱树们」节日快乐。',true,'原话是「节日快乐灰泽满的摇钱树们」。'],
+ ['读完《猴爪》后，灰泽满和弹幕吵了起来。',true,'读完《猴爪》，直播间就吵起来了。'],
+ ['弹幕里「开独轮车」是指同一句话只发一次。',false,'同一句弹幕反复发，才是开独轮车。'],
+ ['灰泽满打生日祝福电话的对象是 NOR1 前辈。',true,'「NOR1 前辈生日快乐！」'],
+ ['灰泽满的路由器旁放的是暖宝宝。',false,'路由器就要冰镇的才好用！'],
+ ['那本封面写着《伊豆的舞女》的书，里面是言情小说。',true,'封面和里面的内容对不上。'],
+ ['机场那份不好吃的食物，是孙子买给奶奶的。',false,'是老奶奶买给孙子的。'],
+ ['灰泽满玩逆转时，坚持要从故事开头重新开始。',false,'她说从中间开始就行。'],
+ ['灰泽满玩《静谧田园》时，直播打到了大结局。',false,'那次连结局的影子都没见到。']
+]
+const answerTime=6,verdictTime=4,padRadius=61
+function nextCase(){
+ if(!b.deck?.length){
+  b.deck=mixList(courtCases)
+  if(b.deck.at(-1)===b.lastCase)b.deck.unshift(b.deck.pop())
+ }
+ let entry=b.lastCase=b.deck.pop(),yesLeft=Math.random()<.5
+ // 两边的空地远离中央栅栏及两侧木箱。
+ let pads=[-1,1].map(side=>({x:640+side*int(124,221),y:int(348,513),value:side<0?yesLeft:!yesLeft}))
+ b.verdict=null;b.caseNumber++;b.trial={entry,pads,left:answerTime}
+ sfx(210,.13,'square',460)
+}
+function padNearPlayer(){return b.trial?.pads.find(p=>dist(p,b.p)<=padRadius)}
+function ruleCase(answer){
+ if(!b.trial||b.won)return
+ let [,truth,fact]=b.trial.entry,correct=answer===truth
+ b.trial=null
+ b.verdict={correct,missed:answer==null,fact,truth,left:verdictTime}
+ if(correct){
+  b.bullets=[];b.warn=[]
+  for(let a of b.enemies){
+   a.charge=a.dash=0;ring(a.x,a.y,82,mint)
+   // 按生命上限反击，弱装备也能通过连续答对推进战斗。
+   damage(a,.05*a.max,true)
+  }
+  sfx(410,.32,'triangle',1050)
+ }else{
+  for(let a of b.enemies){a.cd=Math.min(a.cd,.55);ring(a.x,a.y,82,red)}
+  sfx(240,.35,'sawtooth',65,.06)
+ }
+}
+function courtStep(dt){
+ if(b.trial){if((b.trial.left-=dt)<=0)ruleCase(null)}
+ else if(b.verdict){if((b.verdict.left-=dt)<=0)nextCase()}
+ else if((b.hearing-=dt)<=0)nextCase()
+}
+function courtPads(){
+ for(let p of b.trial.pads){
+  let {x,y,value}=p,near=dist(p,b.p)<=padRadius,col=value?mint:red
+  let dy=near?5:Math.round(Math.sin(t*5)*2)
+  glow(x,y,79,col+'55')
+  rect(x-43,y-33,86,79,ink,8,near?white:dark,4)
+  rect(x-41,y-37+dy,82,73,value?'#166256':'#902d46',8,col,4)
+  rect(x-36,y-32+dy,72,62,value?'#229878':'#cb4550',6)
+  rect(x-30,y-30+dy,60,4,col)
+  if(value){line(x-18,y+dy,x-6,y+13+dy,white,8);line(x-6,y+13+dy,x+18,y-14+dy,white,8)}
+  else for(let s of [-1,1])line(x+s*15,y-14+dy,x-s*15,y+14+dy,white,8)
+ }
+}
+function courtOverlay(){
+ let v=b.verdict,h=b.trial
+ if(!h&&!v)return
+ let col=h?(h.left<=2?red:gold):v.correct?mint:red
+ rect(226,86,828,83,'#111b2cf7',6,col,2)
+ rect(241,98,95,54,'#28384a',5)
+ txt('第 '+b.caseNumber+' 题',289,125,18,col)
+ if(h){
+  let near=padNearPlayer()
+  txt(h.entry[0],645,109,22,cream,'center',700,586)
+  txt(near?'按 '+kb('use')+' 提交  '+(near.value?'√  正确':'×  错误'):'移动到 √ 或 × 按钮旁，按 '+kb('use')+' 提交判断',645,142,17,near?gold:ice,'center',700,580)
+  if(near){
+   let y=near.y+67
+   rect(near.x-66,y-17,132,34,dark,5,near.value?mint:red)
+   txt(kb('use')+'  选 '+(near.value?'√':'×'),near.x,y,18,white,'center',700,120)
+  }
+ }else{
+  txt((v.correct?'答对了':v.missed?'超时':'答错了')+'    ·    正解 '+(v.truth?'√':'×')+'    '+v.fact,645,109,20,cream,'center',700,596)
+  txt(v.correct?'反击成功   ·   棋子掉血、移速和攻速降低，受到的伤害 +50%':'棋子狂暴   ·   移动和攻击加快，造成的伤害 +25%',645,141,17,col)
+ }
+ txt((Math.ceil((h||v).left*10)/10).toFixed(1)+' 秒',998,125,21,col)
+ bar(230,159,820,8,h?h.left/answerTime:v.left/verdictTime,col)
 }
 
 // 破墙后用纵深投影画出林间小径，树冠、树洞与牢门分层绘制。
@@ -1900,7 +2024,7 @@ const controlSpec=[
  ['up','向上','KeyW','ArrowUp'],['left','向左','KeyA','ArrowLeft'],['down','向下','KeyS','ArrowDown'],['right','向右','KeyD','ArrowRight'],
  ['dash','闪避','Space'],['aim','按住瞄准','Mouse0'],
  ['pulse','震波 / 黑潮','KeyQ','Mouse2'],['use','互动 / 领取','KeyE'],['bag','查看装备','Tab'],
- ['pause','暂停','Escape'],['red','质疑红方','Digit1'],['blue','质疑蓝方','Digit2']
+ ['pause','暂停','Escape']
 ]
 const bindsKey='jelly.controls.v1',initialBinds=()=>Object.fromEntries(controlSpec.map(([id,name,k,m])=>[id,[k,m||'']]))
 const keyNames={Space:'空格',Tab:'Tab',Escape:'Esc',Enter:'回车',ArrowUp:'↑',ArrowLeft:'←',ArrowDown:'↓',ArrowRight:'→',ShiftLeft:'左Shift',ShiftRight:'右Shift',Mouse0:'左键',Mouse1:'中键',Mouse2:'右键',Minus:'−',Equal:'=',Backquote:'~',Comma:',',Period:'.',Slash:'/',Semicolon:';',Quote:"'",BracketLeft:'[',BracketRight:']',Backslash:'\\',Home:'Home',End:'End',PageUp:'PgUp',PageDown:'PgDn',Insert:'Ins',NumpadEnter:'数字回车',NumpadAdd:'数字+',NumpadSubtract:'数字−',NumpadMultiply:'数字×',NumpadDivide:'数字÷',NumpadDecimal:'数字点'}
@@ -1913,7 +2037,7 @@ function loadControls(){
  if(!Array.isArray(a)||a.length!==2||!a[0])return initialBinds()
  for(let k of a)if(k!==''){if(!accepted(k)||seen.has(k))return initialBinds();seen.add(k)}
  }
- return saved
+ return Object.fromEntries(controlSpec.map(([id])=>[id,saved[id]]))
 }
 let binds=loadControls(),configOpen=false,captureKey=null,controlHint=''
 function keyName(k){return keyNames[k]||k.replace(/^(Key|Digit)/,'').replace('Numpad','数字')||'—'}
@@ -1957,7 +2081,7 @@ function controlsPanel(){
  txt(j?'技能与互动':'移动与战斗',x,156,18,mint,'left')
  txt('主键',x+212,156,16,dim);txt('备用键',x+360,156,16,dim)
  line(x,178,x+430,178,'#346173')
- for(let i=0;i<6;i++){
+ for(let i=0;i<6&&i+6*j<controlSpec.length;i++){
  let [id,name]=controlSpec[i+6*j],y=192+i*55
  txt(name,x,y+20,18,cream,'left')
  for(let k=0;k<2;k++){
@@ -2465,8 +2589,7 @@ function map(){
 }
 
 function arcShot(src,a,v,n,label,turn,back=false){
- shot(src,a,v,n,label)
- Object.assign(b.bullets[b.bullets.length-1],{motion:true,turn,back,age:0})
+ shot(src,a,v,n,label,{motion:true,turn,back,age:0})
 }
 function curveBullet(q,dt){
  q.age+=dt
@@ -2495,7 +2618,6 @@ function pawAttack(a,target){
  }else if(m===3)b.spiral={left:8,dt:0,offset:angle(a,target)}
  else if(m===4)b.pursue={left:5,dt:0}
  else{radial(a,16,176,10,'orb');aim(a,5,252,11)}
- if(b.root>0){radial(a,15,189,11,'orb');aim(a,5,214,10)}
 }
 function tickPaw(dt,z){
  if(!z||z.hp<=0||z.mute)return
@@ -3201,12 +3323,13 @@ function step(dt){
 function paint(){
  buttons=[];tip='';c.imageSmoothingEnabled=false;c.lineCap='square';c.lineJoin='miter';rect(0,0,W,H,dark)
  screens[scene]();if(scene==='story')movieSprites()
+ if(scene==='battle'&&b.wishing)wishPanel()
  if(paused)pauseMenu();else if(tab)bag()
  if(modal)drawDialog()
  if(configOpen)controlsPanel()
  trophyToast();if(album)drawAlbum()
  mixTune()
- if(nt>0&&!album&&!configOpen&&!modal&&!paused&&!tab){
+ if(nt>0&&!(scene==='battle'&&(b.wishing||b.id===5))&&!album&&!configOpen&&!modal&&!paused&&!tab){
  let w=Math.min(920,notice.length*21+60),y=scene==='battle'?103:672
  rect(640-w/2,y-20,w,41,dark,13,gold,1);txt(notice,640,y,18,cream)
  }
@@ -3214,7 +3337,7 @@ function paint(){
  let w=tip.length*17+32,x=clamp(mx,8,W-w-8),y=my>630?my-56:my+25
  rect(x,y,w,38,'#031622',10,'#8bafb6',1);txt(tip,x+w/2,y+19,16,cream)
  }
- canvas.style.cursor=buttons.some(v=>v.over)?'pointer':scene==='battle'?'crosshair':'default'
+ canvas.style.cursor=buttons.some(v=>v.over)?'pointer':scene==='battle'&&!b.wishing?'crosshair':'default'
 }
 function frame(now){
  let dt=Math.min(.1,(now-last)/1000);last=now
@@ -3236,9 +3359,8 @@ function activate(code){
  if(scene==='map'&&(code==='ArrowLeft'||code==='ArrowRight')){turnLeaf((historyPage??livePage())+(code==='ArrowLeft'?-1:1));return}
  if(scene==='story'&&(action==='dash'||action==='use'||code==='Enter')){advanceStory();return}
  if(scene==='smash'&&(action==='use'||action==='dash'))smashHit()
- if(scene!=='battle')return
+ if(scene!=='battle'||b.wishing)return
  keys[code]=true
- if(action==='red'||action==='blue')objectTo(action==='red'?1:2)
  if(action==='use')interact()
  if(action==='dash')dodge()
  if(action==='pulse')pulse()
