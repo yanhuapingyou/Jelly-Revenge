@@ -83,6 +83,12 @@ function encounter(){
 function interact(){
  if(scene!=='battle'||modal||tab)return
  let p=b.p
+ if(b.id===5&&b.trial){
+  let pad=padNearPlayer()
+  if(pad)ruleCase(pad.value)
+  else fx(p.x,p.y-49,'请靠近按钮',cream,.7)
+  return
+ }
  if(b.id===4&&!b.won&&dist(p,{x:1160,y:178})<90){
  if(b.fish>=75){b.fish-=75;win()}else toast('Joba 可乐还差 '+(75-b.fish)+' 枚鱼币');return
  }

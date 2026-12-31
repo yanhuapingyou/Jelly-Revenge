@@ -1,9 +1,9 @@
 function startBattle(){
- let r=run.room,id=r.kind==='boss'?7:r.id??-1,top=id===0?262:id===1?212:id===6?203:id===3?182:run.floor>=16||id===7?163:133
+ let r=run.room,id=r.kind==='boss'?7:r.id??-1,top=id===0?262:id===1?212:id===6?203:id===5?188:id===3?182:run.floor>=16||id===7?163:133
  let [hp,dmg,speed]=difficulty[run.diff]
  go('battle')
  b={id,top,hp:hp*(1+run.floor*.084),dmg,speed,p:{x:640,y:472,r:15,armor:run.shield+stat(39),inv:0,dash:0,cd:0,skill:0,angle:-1.57,heal:0,still:0,spare:rank('你好神')+(run.diff===0?1:0),dx:0,dy:-1},
- enemies:[],shots:[],bullets:[],warn:[],fx:[],drops:[],timers:[0,.1,.2],time:0,spawner:0,round:0,next:1,fish:0,cakes:0,curse:0,def:1,slow:0,combo:0,boost:rank('没上过化学课')?pick(['ice','toxic','blast']):'',waves:0,limit:run.floor<2?2:run.floor<6?3:run.floor<14?4:5,perfume:1.6,charm:0,bear:0,won:false}
+ enemies:[],shots:[],bullets:[],warn:[],fx:[],drops:[],timers:[0,.1,.2],time:0,spawner:0,round:0,next:1,fish:0,cakes:0,def:1,slow:0,combo:0,boost:rank('没上过化学课')?pick(['ice','toxic','blast']):'',waves:0,limit:run.floor<2?2:run.floor<6?3:run.floor<14?4:5,perfume:1.6,charm:0,bear:0,won:false}
  if(id<0){
  b.stage=threat(run.floor)
  b.hp*=b.stage.hp;b.dmg*=b.stage.dmg;b.speed*=b.stage.speed
@@ -14,10 +14,10 @@ function startBattle(){
  b.pressure=3.25;b.crossfire=0
  const boss=(x,y,k,h,rad)=>spawn(k,x,y,h*(1+Math.min(.75,run.floor*.039))*(run.cleared.length>=7?1.18:1),rad,true)
  if(id===0){let q=boss(780,365,'send',1,48);q.hp=q.max=10000}
- if(id===1)boss(640,260,15,3940,62)
+ if(id===1)openWishes(boss(640,260,15,3940,62))
  if(id===2)for(let [x,y] of b.locks)boss(x,y,'lock',355,31)
  if(id===3)for(let x of [230,640,1050])boss(x,x===640?top+37:355,13,685,44)
- if(id===5){boss(333,267,'red',1760,43);boss(947,267,'blue',1650,42)}
+ if(id===5){boss(333,267,'red',2112,43);boss(947,267,'blue',1980,42)}
  if(id===7)boss(640,255,'girl',4150*[1.2,1.45,1.6,1.8][run.diff],49)
  if(id===-1)wave()
  if(b.boost)toast('化学反应 · '+({ice:'冰冻',toxic:'腐蚀',blast:'爆破'})[b.boost])
@@ -53,7 +53,7 @@ function damage(a,n,secondary=false,direct=false){
  if(run.diff===0&&direct)n=easyHit
  else{
  if(a.boss&&b.charm>0)n*=1.4
- if(b.id===5&&a.boss)n*=b.trial?.3:b.stun>0?1.65:1
+ if(b.id===5&&a.boss)n*=b.trial ? .3 : b.verdict?.correct ? 1.5 : 1
  crit=!secondary&&(Math.random()<.10+stat(19)/100||rank('早上六点了')&&b.time%6<1)
  n=Math.max(1,Math.round(n*(crit?2+stat(2)/100:1)*(a.hp<a.max*.32&&rank('准时下播')?1.5:1)))
  }
@@ -72,7 +72,7 @@ function damage(a,n,secondary=false,direct=false){
 }
 function hurt(v){
  let p=b.p;if(p.inv>0||b.won)return
- let n=Math.max(1,Math.round(v*b.dmg)-stat(26)),absorbed=Math.min(n,p.armor*b.def)
+ let n=Math.max(1,Math.round(v*b.dmg*(b.verdict&&!b.verdict.correct?1.25:1))-stat(26)),absorbed=Math.min(n,p.armor*b.def)
  p.armor=Math.max(0,p.armor-absorbed/b.def);p.heal=regenDelay[run.diff];p.inv=[1.18,.92,.65,.52][run.diff]+stat(15)/1000
  changeHP(-Math.ceil(n-absorbed-.001));shake=6;flash=.17;sfx(185,.22,'sawtooth',48,.12)
  fx(p.x,p.y-35,'−'+n,absorbed===n?ice:red)
@@ -118,7 +118,7 @@ function power(){
 function shoot(p,ang,w,i){
  let [name,n,cd,count,spread,k]=guns[w.id],v=(w.id===10?390:650)*(1+stat(20)/100),r=(w.id===10?18:k==='blast'?10:6)+stat(20,1)
  let monkey=b.id===1&&i!==3
- if(monkey){k='text';count=5;spread=.048;cd=2;n=34+run.floor*1.44}
+ if(monkey){k='text';count=b.extraPosts?8:5;spread=b.extraPosts?.032:.048;cd=b.extraPosts?2.6:2;n=34+run.floor*1.44}
  let rate=1+stat(21)/100+(p.still>.2?stat(17)/100:0)+(run.hp<run.max*.5?stat(8)/100:0)+(run.color===4?.85*(1-run.hp/run.max):0)
  let val=n*power()*(1+.55*(w.lv-1))*(i?.74:1)*(monkey&&!soloActive()?1+(run.weapons.length-1)*.34:1)
  if(soloActive()&&!i){val*=2.5;rate*=1.5}
@@ -134,14 +134,14 @@ function shoot(p,ang,w,i){
  b.shots.push({x:p.x,y:p.y,vx:v*Math.cos(a),vy:v*Math.sin(a),v,k,r,word,d:val,life:2,age:0,wait:monkey?j*.084:0,bounce:(k==='bounce'?3:0)+rank('三位物理老师'),hits:new Set(),id:w.id})
  }
  if(!i)sfx(420+10*w.id,.07,'triangle',138,.068)
- return monkey?2:cd/rate
+ return monkey?cd:cd/rate
 }
 function weapons(dt){
  let p=b.p,a=nearest(p)
  run.weapons.forEach((w,i)=>{
  b.timers[i]-=dt;if((!a&&!(hold&&!i&&b.id!==1))||(b.id===1||soloActive())&&i)return
  let q=hold&&!i?{x:mx,y:my}:a,ang=angle(p,q)
- if(q===a&&(a.k==='girl'||a.k===15)&&!(b.root>0)){
+ if(q===a&&(a.k==='girl'||a.k===15)){
  let lead=Math.min(.6,dist(p,q)/650),f=b.time+lead
  ang=angle(p,{x:640+Math.sin(f*.85)*335,y:b.top+104+Math.sin(f*1.65)*74})
  }
@@ -179,8 +179,15 @@ function weapons(dt){
  }}
  b.shots=b.shots.filter(a=>a.life>0)
 }
-function shot(src,ang,v=205,n=10,label=''){
- b.bullets.push({x:src.x,y:src.y,vx:v*Math.cos(ang)*b.speed,vy:v*Math.sin(ang)*b.speed,label,n,r:label?12:8,life:8})
+function shot(src,ang,v=205,n=10,label='',motion){
+ // 每发独立继承回旋/折返轨迹。书页错开起点，留出原来的安全通道。
+ function fire(a,offset=0){
+  let speed=v*b.speed*(b.doubleBarrage?.7:1)
+  b.bullets.push({x:src.x+offset,y:src.y,vx:speed*Math.cos(a),vy:speed*Math.sin(a),label,n,r:label?12:8,life:8,...motion})
+ }
+ if(!b.doubleBarrage)fire(ang)
+ else if(label==='page'){fire(ang);fire(ang,Math.cos(ang)*32)}
+ else{fire(ang-.0475);fire(ang+.0475)}
 }
 function radial(src,count,v,n,label=''){for(let i=0;i<count;i++)shot(src,i*TAU/count+b.time*.65,v,n,label)}
 function aim(src,count=1,speed=230,n=11,label=''){
@@ -189,23 +196,15 @@ function aim(src,count=1,speed=230,n=11,label=''){
 function mark(x,y,r,kind='!',time=1){b.warn.push({x,y,r,kind,time,max:time})}
 function patterns(dt){
  let {p,id,time}=b,z=b.enemies.find(a=>a.boss),src={x:640,y:b.top-8}
- b.next-=dt*[1,1,1.11,1.25][run.diff];b.spawner-=dt*[1,1,1.12,1.28][run.diff]
+ b.next-=dt*courtRate()*[1,1,1.11,1.25][run.diff];b.spawner-=dt*[1,1,1.12,1.28][run.diff]
  if(run.diff===3)crossfire(dt)
  if(id===-1){if(b.waves<b.limit&&(!b.enemies.length||b.spawner<=0&&b.enemies.length<=10))wave();return}
  if(id===4&&b.spawner<=0&&b.enemies.length<12){
  for(let j=0;j<3;j++)edge(int(8,11));b.spawner=3.45
  }
 
- if(id===1&&z&&b.curse<5&&time>3+b.curse*8){
- let k=(b.firstCurse??=int(0,3));k=(k+b.curse++)%4
- if(k===0){z.max*=1.8;z.hp*=1.13;toast('「少点血！」上限 +80%，剩余生命反而 +13%',3)}
- if(k===1){b.def=2;b.noHeal=true;toast('「护甲再硬点！」抵挡翻倍，但本场无法恢复',3)}
- if(k===2){b.skate=true;toast('「跑快一点！」独轮车加速，刹不住了',3)}
- if(k===3){b.root=5;toast('「别动！」猴爪停下，弹幕加倍',3)}
- }
- if(b.root>0)b.root-=dt
  if(id===1)tickPaw(dt,z)
- if(b.next>0||b.stun>0)return
+ if(b.next>0)return
  let j=b.round++,target=b.decoy||p
  if(id===0){
  b.saying=['真的很抱歉……','我就睡了一小会儿。','怎么六点了？','大家不要生气了。'][j%4];
@@ -222,7 +221,7 @@ function patterns(dt){
  b.next=live.length>6?1.97:1.62
  }else if(id===3){for(let a of b.enemies)if(a.boss&&a.mute<=0)aim(a,3,193,10);b.next=2.1}
  else if(id===6){
- if(b.cakes>=32)return
+ if(b.cakes>=cakeRounds)return
  b.cakes++;mark(target.x,target.y,b.cakes%5===0?104:60,'糕',run.diff===3?.93:1.22);if(j%2===0)mark(rnd(123,1120),rnd(240,584),54,'糕',run.diff===3?.93:1.22)
  if(j%3===1)aim(src,6,207,10,'糖');b.next=run.diff>=2?1.83:1.63
  }else if(id===5){
@@ -245,18 +244,19 @@ function patterns(dt){
  b.next=angry?1.09:1.46
  }
 }
+function courtRate(){return b.verdict?(b.verdict.correct?.6:1.55):1}
 function ai(dt){
  let target=b.decoy||b.p
  for(let a of b.enemies){
  if(a.hp<=0)continue
  let oldX=a.x,oldY=a.y,k=a.k,still=['send','lock',13].includes(k)
- for(let prop of ['cd','hurt','slow','mute','poison','dash','love'])a[prop]=Math.max(0,(a[prop]||0)-dt)
- if(run.diff>=2)a.cd=Math.max(0,a.cd-dt*(run.diff===3?.34:.14))
+ a.cd=Math.max(0,a.cd-dt*courtRate()*(run.diff===3?1.34:run.diff===2?1.14:1))
+ for(let prop of ['hurt','slow','mute','poison','dash','love'])a[prop]=Math.max(0,(a[prop]||0)-dt)
  if(a.poison&&Math.floor(b.time*3)!==Math.floor((b.time-dt)*3))damage(a,3*power(),true)
- if(still||b.stun>0)continue
+ if(still)continue
  let e=a.love?b.enemies.find(q=>q!==a&&q.hp>0)||target:target
  let d=dist(a,e),ang=routeAngle(a,e,dt),angry=b.id===5&&b.enemies.filter(q=>q.hp>0).length===1
- let speed=a.speed*b.speed*(a.slow?.43:1)*(angry?1.5:1)
+ let speed=a.speed*b.speed*courtRate()*(a.slow?.43:1)*(angry?1.5:1)
  if([3,6,7,10,'blue'].includes(k)&&d<310&&!blocked(a,e,10))speed*=d<220?-.55:0
  if(k===1||k===11)ang+=.85*Math.sin(4*b.time+a.phase)
  if(b.id===4&&k===10)ang+=.63*Math.sin(6*b.time+a.phase)
@@ -274,7 +274,7 @@ function ai(dt){
  if(a.charge>0){a.charge-=dt;if(a.charge<=0)a.dash=k==='red'?.48:.28}
  else if(a.dash){a.x+=a.ax*dt*610;a.y+=a.ay*dt*610}
  else if(k===15||k==='girl'){
- if(!(b.root>0)){a.x=640+Math.sin(b.time*.85)*335;a.y=b.top+104+Math.sin(b.time*1.65)*74}
+ a.x=640+Math.sin(b.time*.85)*335;a.y=b.top+104+Math.sin(b.time*1.65)*74
  }else{
  a.x+=Math.cos(ang)*dt*speed;a.y+=Math.sin(ang)*dt*speed
  for(let q of b.enemies)if(q!==a&&q.hp>0&&dist(a,q)<(a.r+q.r)*.82){let r=angle(q,a);a.x+=Math.cos(r)*dt*66;a.y+=Math.sin(r)*dt*66}
@@ -334,6 +334,7 @@ function win(){
 }
 function leaveFight(){if(!b.won)return;save();go('reward')}
 function tickBattle(dt){
+ if(b.wishing)return
  b.time+=dt;run.time+=dt
  for(let a of b.blocks)a.hit-=dt
  for(let a of b.debris){a.x+=a.vx*dt;a.y+=a.vy*dt;a.vy+=dt*606;a.life-=dt}b.debris=b.debris.filter(a=>a.life>0)
@@ -345,5 +346,5 @@ function tickBattle(dt){
  if(scene!=='battle')return
  b.enemies=b.enemies.filter(q=>q.hp>0)
  let {id,time}=b
- if(id===-1&&b.waves>=b.limit&&!b.enemies.length||id===6&&b.cakes>=32&&!b.warn.length||[0,1,2,3,5,7].includes(id)&&!b.enemies.some(q=>q.boss))win()
+ if(id===-1&&b.waves>=b.limit&&!b.enemies.length||id===6&&b.cakes>=cakeRounds&&!b.warn.length||[0,1,2,3,5,7].includes(id)&&!b.enemies.some(q=>q.boss))win()
 }

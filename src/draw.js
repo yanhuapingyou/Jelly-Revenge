@@ -50,6 +50,7 @@ function enemy(a){
  if(k==='lock'){
  icon('x5',x,y,79);housePet(16,x+15,y-19,13,t)
  }else if(k==='red'||k==='blue'){
+ if(b.verdict){let col=b.verdict.correct?ice:red;glow(x,y,85,col+'80');dot(x,y,r+8+Math.sin(t*7)*3,null,col,3)}
  at(x,y+hop*2,()=>icon(k==='red'?'x0':'x1',0,0,105),a.dash?.18:0,k==='red'&&x<b.p.x?-1:1,1)
  housePet(k==='red'?17:2,x+(k==='red'?24:-22),y+12,15,t)
  }else if(k==='girl'){bossMagic(a);girl(b.angry?3:4,x,y+74+hop*3,163)}
@@ -100,10 +101,9 @@ function hud(){
  let sub=id===-1?('第 '+b.waves+' / '+b.limit+' 波    ·    剩余 '+b.enemies.length+' 只'):id===7?'躲开她的攻击':objectives[id]
  if(id===2)sub='四面树壁   /   已击碎 '+(b.locks.length-b.enemies.length)+' / '+b.locks.length+' 个机关'
  if(id===3)sub=(b.night?'夜晚 · 当心田里的东西':'日落前踩掉幼苗  '+Math.ceil(7-b.time%13)+' 秒')+'   /   摧毁三座稻草人祭坛'
- if(id===5&&b.trial)sub='交叉询问   /   棋子减伤 70%'
- if(id===5&&b.stun>0)sub='异议成立！  易伤 65%    '+b.stun.toFixed(1)+' 秒'
+ if(id===5)sub=b.trial?'限时判断   /   答对削弱棋子，答错或超时使其狂暴':b.verdict?(b.verdict.correct?'异议成立   ·   棋子虚弱':'异议驳回   ·   棋子狂暴')+'    /    下一题 '+Math.ceil(b.verdict.left)+' 秒':sub
  if(id===4)sub='鱼币 '+b.fish+' / 75   ·   右上售货机按 '+kb('use')+' 购买 Joba'
- if(id===6)sub='剩余 '+(32-b.cakes)+' 轮蛋糕   ·   撑到她离开'
+ if(id===6)sub='剩余 '+(cakeRounds-b.cakes)+' 轮蛋糕   ·   撑到她离开'
  if(id===1&&boss)sub='独轮车自动复读    /    猴爪 '+Math.ceil(boss.hp)+' / '+Math.ceil(boss.max)
  txt(b.won?'已结束':sub,617,54,16,mint,'center',600,463)
  if(soloActive()){stamp('heart',365,26,2);txt('单推',365,51,14,gold)}

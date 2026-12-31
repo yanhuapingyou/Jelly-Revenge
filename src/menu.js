@@ -8,7 +8,7 @@ function home(){
  btn('操作说明',143,yy+80,151,48,()=>go('help'),false,18)
  btn('游戏设置',308,yy+80,151,48,()=>go('settings'),false,18)
  btn('成就簿    '+trophyCount()+' / 20',143,yy+144,316,48,()=>showAlbum(true),false,18)
- txt('灰泽满同人游戏    /    PIXEL  3.0',36,690,15,'#b8d8d8','left',500)
+ txt('灰泽满同人游戏    /    PIXEL  3.1',36,690,15,'#b8d8d8','left',500)
 }
 function help(){
  art('arena');shade();panel(200,58,880,606);txt('下水道生存指南',640,119,33,gold)
@@ -30,6 +30,10 @@ function settings(){
 }
 function volume(d){vol=clamp(Math.round((vol+d)*10)/10,0,1);write('hz.volume',vol)}
 function full(){(document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()).catch(()=>toast('浏览器不允许全屏，请按 F11'))}
+function selectMode(i){
+ if(i!==0){diff=i;return}
+ dialog('灰泽满模式','此难度极低，即使是灰泽满本人，|通关这个难度也非常简单。|即使如此你也要选择吗？',[['就选这个',()=>{diff=0}],['再想想']])
+}
 function choose(){
  art('arena');shade(.72);dust(20)
  txt('谁来接过橘冻的小勺？',640,80,38,cream)
@@ -41,7 +45,7 @@ function choose(){
  txt(jellyNames[i],x+90,y+146,25,colors[i]);txt(powers[i],x+90,y+180,16,cream)
  }
  txt(perks[sel],640,417,23,cream)
- for(let i=0;i<4;i++)btn(modes[i],155+i*245,470,232,56,()=>diff=i,diff===i?mint:false,20)
+ for(let i=0;i<4;i++)btn(modes[i],155+i*245,470,232,56,()=>selectMode(i),diff===i?mint:false,20)
  txt(modeDesc[diff]+'    /    生命 '+startHP(diff,sel)+'     护甲 '+startArmor(diff,sel)+'     '+regenDelay[diff]+' 秒后回甲',640,564,19,dim)
  btn('返回',57,614,148,55,()=>go('home'))
  btn('拿起小勺    ›',485,606,310,66,()=>stored?dialog('开始新的旅程？','将覆盖本浏览器里的上一局进度。',[['开始',newRun],['取消']]):newRun(),true,25)

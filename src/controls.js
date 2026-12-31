@@ -3,7 +3,7 @@ const controlSpec=[
  ['up','向上','KeyW','ArrowUp'],['left','向左','KeyA','ArrowLeft'],['down','向下','KeyS','ArrowDown'],['right','向右','KeyD','ArrowRight'],
  ['dash','闪避','Space'],['aim','按住瞄准','Mouse0'],
  ['pulse','震波 / 黑潮','KeyQ','Mouse2'],['use','互动 / 领取','KeyE'],['bag','查看装备','Tab'],
- ['pause','暂停','Escape'],['red','质疑红方','Digit1'],['blue','质疑蓝方','Digit2']
+ ['pause','暂停','Escape']
 ]
 const bindsKey='jelly.controls.v1',initialBinds=()=>Object.fromEntries(controlSpec.map(([id,name,k,m])=>[id,[k,m||'']]))
 const keyNames={Space:'空格',Tab:'Tab',Escape:'Esc',Enter:'回车',ArrowUp:'↑',ArrowLeft:'←',ArrowDown:'↓',ArrowRight:'→',ShiftLeft:'左Shift',ShiftRight:'右Shift',Mouse0:'左键',Mouse1:'中键',Mouse2:'右键',Minus:'−',Equal:'=',Backquote:'~',Comma:',',Period:'.',Slash:'/',Semicolon:';',Quote:"'",BracketLeft:'[',BracketRight:']',Backslash:'\\',Home:'Home',End:'End',PageUp:'PgUp',PageDown:'PgDn',Insert:'Ins',NumpadEnter:'数字回车',NumpadAdd:'数字+',NumpadSubtract:'数字−',NumpadMultiply:'数字×',NumpadDivide:'数字÷',NumpadDecimal:'数字点'}
@@ -16,7 +16,7 @@ function loadControls(){
  if(!Array.isArray(a)||a.length!==2||!a[0])return initialBinds()
  for(let k of a)if(k!==''){if(!accepted(k)||seen.has(k))return initialBinds();seen.add(k)}
  }
- return saved
+ return Object.fromEntries(controlSpec.map(([id])=>[id,saved[id]]))
 }
 let binds=loadControls(),configOpen=false,captureKey=null,controlHint=''
 function keyName(k){return keyNames[k]||k.replace(/^(Key|Digit)/,'').replace('Numpad','数字')||'—'}
@@ -60,7 +60,7 @@ function controlsPanel(){
  txt(j?'技能与互动':'移动与战斗',x,156,18,mint,'left')
  txt('主键',x+212,156,16,dim);txt('备用键',x+360,156,16,dim)
  line(x,178,x+430,178,'#346173')
- for(let i=0;i<6;i++){
+ for(let i=0;i<6&&i+6*j<controlSpec.length;i++){
  let [id,name]=controlSpec[i+6*j],y=192+i*55
  txt(name,x,y+20,18,cream,'left')
  for(let k=0;k<2;k++){

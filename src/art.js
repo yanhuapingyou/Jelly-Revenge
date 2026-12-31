@@ -66,7 +66,7 @@ function birthdayStage(){
  rect(x-35,99,70,75,'#190f26',7,'#d08362',3)
  for(let s of [27,21,15,9])rect(x-s,137-s,2*s,2*s,s===9?'#e56079':s===21?'#291a36':'#593453',7)
  }
- for(let j=0;j<Math.ceil((32-b.cakes)/4);j++)icon(8,367+j*56+(j>3?154:0),138,46)
+ for(let j=0;j<Math.ceil((cakeRounds-b.cakes)/(cakeRounds/8));j++)icon(8,367+j*56+(j>3?154:0),138,46)
  if(!b.won||b.time-b.wonAt<1.2)girl(3,640+(b.won?(b.time-b.wonAt)*650:0),193,119)
  rect(0,174,W,y-174,'#210f23')
  rect(0,174,W,6,'#ffca72');rect(0,180,W,4,'#ca6650')

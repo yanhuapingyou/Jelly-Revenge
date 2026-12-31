@@ -1,6 +1,5 @@
 function arcShot(src,a,v,n,label,turn,back=false){
- shot(src,a,v,n,label)
- Object.assign(b.bullets[b.bullets.length-1],{motion:true,turn,back,age:0})
+ shot(src,a,v,n,label,{motion:true,turn,back,age:0})
 }
 function curveBullet(q,dt){
  q.age+=dt
@@ -29,7 +28,6 @@ function pawAttack(a,target){
  }else if(m===3)b.spiral={left:8,dt:0,offset:angle(a,target)}
  else if(m===4)b.pursue={left:5,dt:0}
  else{radial(a,16,176,10,'orb');aim(a,5,252,11)}
- if(b.root>0){radial(a,15,189,11,'orb');aim(a,5,214,10)}
 }
 function tickPaw(dt,z){
  if(!z||z.hp<=0||z.mute)return

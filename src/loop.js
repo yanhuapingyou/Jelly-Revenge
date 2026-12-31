@@ -31,12 +31,13 @@ function step(dt){
 function paint(){
  buttons=[];tip='';c.imageSmoothingEnabled=false;c.lineCap='square';c.lineJoin='miter';rect(0,0,W,H,dark)
  screens[scene]();if(scene==='story')movieSprites()
+ if(scene==='battle'&&b.wishing)wishPanel()
  if(paused)pauseMenu();else if(tab)bag()
  if(modal)drawDialog()
  if(configOpen)controlsPanel()
  trophyToast();if(album)drawAlbum()
  mixTune()
- if(nt>0&&!album&&!configOpen&&!modal&&!paused&&!tab){
+ if(nt>0&&!(scene==='battle'&&(b.wishing||b.id===5))&&!album&&!configOpen&&!modal&&!paused&&!tab){
  let w=Math.min(920,notice.length*21+60),y=scene==='battle'?103:672
  rect(640-w/2,y-20,w,41,dark,13,gold,1);txt(notice,640,y,18,cream)
  }
@@ -44,7 +45,7 @@ function paint(){
  let w=tip.length*17+32,x=clamp(mx,8,W-w-8),y=my>630?my-56:my+25
  rect(x,y,w,38,'#031622',10,'#8bafb6',1);txt(tip,x+w/2,y+19,16,cream)
  }
- canvas.style.cursor=buttons.some(v=>v.over)?'pointer':scene==='battle'?'crosshair':'default'
+ canvas.style.cursor=buttons.some(v=>v.over)?'pointer':scene==='battle'&&!b.wishing?'crosshair':'default'
 }
 function frame(now){
  let dt=Math.min(.1,(now-last)/1000);last=now
@@ -66,9 +67,8 @@ function activate(code){
  if(scene==='map'&&(code==='ArrowLeft'||code==='ArrowRight')){turnLeaf((historyPage??livePage())+(code==='ArrowLeft'?-1:1));return}
  if(scene==='story'&&(action==='dash'||action==='use'||code==='Enter')){advanceStory();return}
  if(scene==='smash'&&(action==='use'||action==='dash'))smashHit()
- if(scene!=='battle')return
+ if(scene!=='battle'||b.wishing)return
  keys[code]=true
- if(action==='red'||action==='blue')objectTo(action==='red'?1:2)
  if(action==='use')interact()
  if(action==='dash')dodge()
  if(action==='pulse')pulse()

@@ -1,6 +1,7 @@
 function setupSpecial(){
  b.locks=[[273,b.top+13],[640,b.top+13],[1007,b.top+13],[95,309],[1185,309],[95,500],[1185,500],[273,615],[640,615],[1007,615]]
- b.day=-1;b.crops=[];b.fishing={x:582,y:395,cd:0};b.hearing=1.3;b.stun=0
+ b.day=-1;b.crops=[];b.fishing={x:582,y:395,cd:0}
+ if(b.id===5){b.hearing=.5;b.caseNumber=0}
 }
 function cratesNear(p,r,n){
  for(let o of b.blocks)if(o.type==='crate'&&dist(p,{x:o.x+27,y:o.y+27})<r+25)smashCrate(o,n)
@@ -49,40 +50,14 @@ function reel(){
  f.cd=4;[f.x,f.y]=pick([[218,434],[725,298],[823,534],[547,429]])
  return true
 }
-const records=[
- ['直播回放 · 06:00 起床','她六点才醒。','她整晚没睡。'],
- ['库存清单 · 冰箱 × 1','屋里有一台冰箱。','屋里连冰箱都没有。'],
- ['现场照片 · 橘色小冻','第一颗是橘冻。','第一颗明明是蓝冻。'],
- ['收据 · Joba 可乐 75 枚','可乐收了七十五枚。','可乐是免费的。'],
- ['留言板 · 第 10000 楼','评论正好一万楼。','一条留言都没有。']
-]
-function objectTo(n){
- if(b.id!==5||!b.trial||b.won)return
- let yes=b.trial.liar===n
- b.trial=null;b.hearing=7
- if(yes){
- b.stun=3.4;b.bullets=[];b.warn=[];sfx(134,.2,'square',710)
- toast('异议成立！  破防 3.4 秒',1.5)
- for(let a of b.enemies){a.charge=a.dash=0;damage(a,.08*a.max,true);ring(a.x,a.y,87,ice)}
- }else{
- toast('驳回！',1.1);for(let a of b.enemies)radial(a,15,196,11,'!')
- }
-}
 function specialStep(dt){
  perfume(dt)
  if(b.id===3)farmCycle()
  if(b.id===4)b.fishing.cd-=dt
- if(b.id===5){
- b.stun=Math.max(0,b.stun-dt)
- if(b.trial){if((b.trial.left-=dt)<=0)objectTo(-1)}
- else if((b.hearing-=dt)<=0){
- let liar=int(1,2),[record,truth,lie]=records[(b.caseNo??=int(0,4))%5];b.caseNo++
- b.trial={record,liar,left:6,red:liar===1?lie:truth,blue:liar===2?lie:truth}
- sfx(160,.12,'square',90)
- }
- }
+ if(b.id===5)courtStep(dt)
 }
 function specialGround(){
+ if(b.trial&&!b.won)courtPads()
  if(b.won)return
  if(b.id===3)for(let a of b.crops){
  let {x,y}=a
@@ -132,18 +107,12 @@ function specialOverlay(){
  rect(12,87,208,33,'#32132cec',6,love?'#fd7ab5':'#674861');stamp('heart',32,104,2)
  txt('檀木33  '+(love?'魅惑 '+b.charm.toFixed(1):'冷却 '+Math.ceil(b.perfume))+' 秒',128,104,15,love?'#ff97cc':cream)
  }
- if(b.trial){
- let h=b.trial
- rect(247,84,786,74,'#170f22ee',5,gold,2)
- txt(h.record+'    /    按 '+kb('red')+' 或 '+kb('blue')+' 指出矛盾    '+Math.ceil(h.left)+' 秒',640,104,18,cream)
- txt(kb('red')+'  红方  '+h.red,448,136,17,red);txt(kb('blue')+'  蓝方  '+h.blue,832,136,17,ice)
- bar(248,154,784,4,h.left/6,gold)
- }
+ if(b.id===5)courtOverlay()
 }
 
 // 挑战者专属。攻击锁定预判位置后不再跟踪，留时间改向或闪避。
 function crossfire(dt){
- if(b.stun>0||b.id===6&&b.cakes>=32||b.id<0&&run.floor<2)return
+ if(b.id===6&&b.cakes>=cakeRounds||b.id<0&&run.floor<2)return
  if((b.pressure-=dt)>0)return
  let p=b.decoy||b.p,j=b.crossfire++,lead=.66
  let x=clamp(p.x+(p.vx||0)*lead,b.left+40,b.right-40),y=clamp(p.y+(p.vy||0)*lead,b.top+24,b.bottom-35)
